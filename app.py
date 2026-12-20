@@ -3,14 +3,14 @@
 # QUẢN LÝ ĐIỂM SINH VIÊN - STREAMLIT
 # ==========================================
 
-# #8.1 Import thu vien
+# #1 Import thư viện
 
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
 
-# #8.2 Cau hinh trang web
+# #2 Cấu hình trang web
 
 st.set_page_config(
     page_title="Quản lý điểm sinh viên",
@@ -19,7 +19,7 @@ st.set_page_config(
 )
 
 
-# #8.3 Tao du lieu sinh vien
+# #3 Tạo DataFrame
 
 data = {
     "Ho_ten": [
@@ -43,7 +43,7 @@ data = {
 df = pd.DataFrame(data)
 
 
-# #8.4 Tinh diem tong ket
+# #4 Tính điểm tổng kết
 
 df["Tong_ket"] = (
     0.2 * df["Chuyen_can"]
@@ -52,7 +52,7 @@ df["Tong_ket"] = (
 ).round(2)
 
 
-# #8.5 Xep loai sinh vien
+# #5 Xếp loại sinh viên
 
 def xep_loai(diem):
     if diem >= 8.5:
@@ -68,14 +68,14 @@ def xep_loai(diem):
 df["Xep_loai"] = df["Tong_ket"].apply(xep_loai)
 
 
-# #8.6 Tieu de ung dung
+# #6 Tiêu đề ứng 
 
 st.title("📚 QUẢN LÝ ĐIỂM SINH VIÊN")
 
 st.markdown("---")
 
 
-# #8.7 Hien thi bang diem
+# #7 Hiển thị bảng điểm
 
 st.subheader("1. Bảng điểm sinh viên")
 
@@ -93,7 +93,7 @@ st.dataframe(
 )
 
 
-# #8.8 Thong ke ket qua hoc tap
+# #8 Thống kê kết quả học tập
 
 st.subheader("2. Thống kê kết quả học tập")
 
@@ -116,7 +116,7 @@ with col3:
     st.metric("Sĩ số lớp", len(df))
 
 
-# #8.9 Sinh vien cao nhat va thap nhat
+# #9 Sinh viên cao nhất và sinh viên thấp nhất
 
 col4, col5 = st.columns(2)
 
@@ -136,7 +136,7 @@ with col5:
 st.markdown("---")
 
 
-# #8.10 Selectbox chon sinh vien
+# #8.10 Selectbox chọn sinh viên
 
 st.subheader("3. Tra cứu điểm sinh viên")
 
@@ -145,7 +145,7 @@ ten_sv = st.selectbox(
     df["Ho_ten"].tolist()
 )
 
-# Tim thong tin sinh vien duoc chon
+# Tìm thông tin sinh viên được chọn
 
 sv = df[df["Ho_ten"] == ten_sv].iloc[0]
 
@@ -171,7 +171,7 @@ st.info(f"Xếp loại: {sv['Xep_loai']}")
 st.markdown("---")
 
 
-# #8.11 Bieu do diem tong ket
+# #11 Biểu đồ điểm tổng kết
 
 st.subheader("4. Biểu đồ điểm tổng kết")
 
@@ -197,10 +197,10 @@ st.pyplot(fig)
 plt.close(fig)
 
 
-# #8.12 Thong tin nguoi tao ung dung
+# #12 Thông tin người tạo ứng dụng
 
 st.markdown("---")
 
-st.caption("Người thực hiện: [HỌ VÀ TÊN CỦA BẠN]")
+st.caption("Người thực hiện: [NGUYỄN HUỲNH LY NA]")
 
-st.caption("MSSV: [MÃ SỐ SINH VIÊN CỦA BẠN]")
+st.caption("MSSV: [051408004338]")
