@@ -88,7 +88,7 @@ st.dataframe(
         "Tong_ket": "Tổng kết",
         "Xep_loai": "Xếp loại"
     }),
-    use_container_width=True,
+    width='stretch',
     hide_index=True
 )
 
