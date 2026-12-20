@@ -136,7 +136,7 @@ with col5:
 st.markdown("---")
 
 
-# #8.10 Selectbox chọn sinh viên
+# #10 Selectbox chọn sinh viên
 
 st.subheader("3. Tra cứu điểm sinh viên")
 
